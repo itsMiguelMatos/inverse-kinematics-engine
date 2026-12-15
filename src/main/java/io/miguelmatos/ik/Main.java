@@ -1,0 +1,5 @@
+package io.miguelmatos.ik;
+import java.nio.file.*;import java.util.*;
+public final class Main{
+ public static void main(String[] a)throws Exception{if(a.length!=4){System.out.println("Usage: java -jar dist/app.jar joints.csv targetX targetY targetZ");return;}var points=new ArrayList<Vec3>();for(String line:Files.readAllLines(Path.of(a[0]))){if(line.isBlank()||line.startsWith("#"))continue;String[] p=line.split(",",-1);if(p.length!=3)throw new IllegalArgumentException("Expected x,y,z");points.add(new Vec3(Double.parseDouble(p[0]),Double.parseDouble(p[1]),Double.parseDouble(p[2])));}var r=Fabrik.solve(points,new Vec3(Double.parseDouble(a[1]),Double.parseDouble(a[2]),Double.parseDouble(a[3])),1e-8,1000);System.out.printf(Locale.ROOT,"status=%s iterations=%d targetError=%.12g lengthError=%.12g%n",r.status(),r.iterations(),r.targetError(),r.maxLengthError());System.out.println("joint,x,y,z");for(int i=0;i<r.joints().size();i++){var p=r.joints().get(i);System.out.printf(Locale.ROOT,"%d,%.12g,%.12g,%.12g%n",i,p.x(),p.y(),p.z());}}
+}
